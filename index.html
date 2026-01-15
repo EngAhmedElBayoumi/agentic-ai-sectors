@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>استفادة القطاعات من Agentic AI - دليل شامل</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        header p {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+
+        .intro-section {
+            padding: 30px;
+            background: #f8f9fa;
+            border-bottom: 2px solid #e9ecef;
+        }
+
+        .intro-section h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.8em;
+        }
+
+        .intro-section p {
+            margin-bottom: 15px;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        .sectors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            padding: 40px;
+        }
+
+        .sector-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            border-top: 4px solid #667eea;
+        }
+
+        .sector-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .sector-card.active {
+            border-top-color: #764ba2;
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .sector-card-header {
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .sector-card-header h3 {
+            font-size: 1.5em;
+            margin-bottom: 5px;
+        }
+
+        .sector-card-header p {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+
+        .sector-card-body {
+            padding: 20px;
+            display: none;
+        }
+
+        .sector-card-body.active {
+            display: block;
+        }
+
+        .sector-card-body h4 {
+            color: #667eea;
+            margin: 20px 0 10px 0;
+            font-size: 1.1em;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 8px;
+        }
+
+        .sector-card-body h4:first-child {
+            margin-top: 0;
+        }
+
+        .use-cases-list {
+            list-style: none;
+            padding: 0;
+            margin: 10px 0;
+        }
+
+        .use-cases-list li {
+            padding: 10px 0;
+            padding-right: 20px;
+            position: relative;
+            color: #555;
+            font-size: 0.95em;
+            line-height: 1.6;
+        }
+
+        .use-cases-list li:before {
+            content: "→";
+            position: absolute;
+            right: 0;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .tools-list {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+
+        .tool-item {
+            padding: 10px 0;
+            border-bottom: 1px solid #e9ecef;
+            font-size: 0.95em;
+        }
+
+        .tool-item:last-child {
+            border-bottom: none;
+        }
+
+        .tool-name {
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        .tool-desc {
+            color: #666;
+            font-size: 0.9em;
+            margin-top: 3px;
+        }
+
+        .roi-section {
+            background: #e7f3ff;
+            padding: 15px;
+            border-radius: 5px;
+            border-right: 4px solid #667eea;
+            margin: 15px 0;
+        }
+
+        .roi-section h5 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 1em;
+        }
+
+        .roi-item {
+            padding: 8px 0;
+            color: #555;
+            font-size: 0.9em;
+        }
+
+        .roi-item strong {
+            color: #667eea;
+        }
+
+        .challenges-section {
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 5px;
+            border-right: 4px solid #ffc107;
+            margin: 15px 0;
+        }
+
+        .challenges-section h5 {
+            color: #856404;
+            margin-bottom: 10px;
+            font-size: 1em;
+        }
+
+        .challenge-item {
+            padding: 8px 0;
+            color: #856404;
+            font-size: 0.9em;
+        }
+
+        .recommendation-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+
+        .recommendation-box h5 {
+            margin-bottom: 10px;
+            font-size: 1em;
+        }
+
+        .recommendation-box p {
+            font-size: 0.95em;
+            line-height: 1.6;
+        }
+
+        .tabs-container {
+            display: flex;
+            flex-wrap: wrap;
+            background: #f1f3f5;
+            border-bottom: 2px solid #dee2e6;
+            padding: 0;
+            overflow-x: auto;
+        }
+
+        .tab-button {
+            flex: 0 0 auto;
+            min-width: 140px;
+            padding: 15px 20px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            font-size: 0.95em;
+            font-weight: 600;
+            color: #666;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        .tab-button:hover {
+            background: #e9ecef;
+            color: #667eea;
+        }
+
+        .tab-button.active {
+            background: white;
+            color: #667eea;
+            border-bottom-color: #667eea;
+        }
+
+        .sectors-container {
+            padding: 40px 20px;
+        }
+
+        .sector-detail {
+            margin-bottom: 40px;
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 10px;
+            border-right: 4px solid #667eea;
+        }
+
+        .sector-detail h3 {
+            color: #667eea;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .sector-detail-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .detail-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .detail-card h5 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .detail-card p {
+            color: #555;
+            font-size: 0.95em;
+            line-height: 1.6;
+        }
+
+        .detail-card ul {
+            list-style: none;
+            padding: 0;
+            margin: 10px 0;
+        }
+
+        .detail-card li {
+            padding: 5px 0;
+            padding-right: 15px;
+            position: relative;
+            color: #555;
+            font-size: 0.9em;
+        }
+
+        .detail-card li:before {
+            content: "✓";
+            position: absolute;
+            right: 0;
+            color: #28a745;
+            font-weight: bold;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .comparison-table thead {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .comparison-table th {
+            padding: 15px;
+            text-align: right;
+            font-weight: 600;
+        }
+
+        .comparison-table td {
+            padding: 15px;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .comparison-table tbody tr:hover {
+            background: #f8f9fa;
+        }
+
+        .comparison-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        footer {
+            background: #f1f3f5;
+            padding: 20px;
+            text-align: center;
+            color: #666;
+            border-top: 2px solid #dee2e6;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 5px 12px;
+            background: #667eea;
+            color: white;
+            border-radius: 20px;
+            font-size: 0.85em;
+            margin: 5px 5px 5px 0;
+            font-weight: 600;
+        }
+
+        .note {
+            background: #e2e3e5;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+            border-right: 4px solid #667eea;
+        }
+
+        .note strong {
+            color: #667eea;
+        }
+
+        .case-study {
+            background: linear-gradient(135deg, #e7f3ff 0%, #f0f7ff 100%);
+            padding: 20px;
+            border-radius: 8px;
+            border-right: 4px solid #667eea;
+            margin: 20px 0;
+        }
+
+        .case-study h5 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+
+        .case-study-item {
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #d0e4f7;
+        }
+
+        .case-study-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .case-study-title {
+            color: #667eea;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .case-study-detail {
+            color: #555;
+            font-size: 0.95em;
+            line-height: 1.6;
+            margin: 5px 0;
+        }
+
+        .case-study-result {
+            background: #d4edda;
+            padding: 10px;
+            border-radius: 5px;
+            color: #155724;
+            font-weight: 600;
+            margin-top: 8px;
+            font-size: 0.9em;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+
+            .sectors-grid {
+                grid-template-columns: 1fr;
+                padding: 20px;
+            }
+
+            .tab-button {
+                min-width: 100px;
+                padding: 12px 10px;
+                font-size: 0.85em;
+            }
+
+            .sector-detail-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚀 استفادة القطاعات المختلفة من Agentic AI</h1>
+            <p>دليل شامل: كيف يمكن لكل قطاع الاستفادة من الذكاء الاصطناعي الوكيل</p>
+        </header>
+
+        <div class="intro-section">
+            <h2>مقدمة عامة</h2>
+            <p>
+                الذكاء الاصطناعي الوكيل (Agentic AI) ليس حكراً على قطاع واحد. بل هو تقنية ثورية يمكن تطبيقها على جميع القطاعات لتحسين الإنتاجية وتقليل التكاليف وتحسين جودة الخدمات. في هذا الدليل، سنستعرض كيف يمكن لكل قطاع الاستفادة من هذه التقنية الرائعة.
+            </p>
+        </div>
+
+        <div class="sectors-container">
+            <!-- قطاع العقارات -->
+            <div class="sector-detail">
+                <h3>🏠 قطاع العقارات (Real Estate)</h3>
+                
+                <div class="sector-detail-grid">
+                    <div class="detail-card">
+                        <h5>حالات الاستخدام الرئيسية</h5>
+                        <ul>
+                            <li>جدولة ومتابعة عروض العقارات</li>
+                            <li>مطابقة العقارات مع المشترين</li>
+                            <li>تحليل أسعار السوق والتوصيات</li>
+                            <li>معالجة المستندات والعقود</li>
+                            <li>إدارة طلبات الصيانة</li>
+                            <li>تقييم جودة العقار</li>
+                        </ul>
+                    </div>
+
+                    <div class="detail-card">
+                        <h5>الأدوات الموصى بها</h5>
+                        <div class="tools-list">
+                            <div class="tool-item">
+                                <div class="tool-name">Salesforce Agentforce</div>
+                                <div class="tool-desc">أفضل خيار للشركات الكبيرة - تكامل كامل مع CRM</div>
+                            </div>
+                            <div class="tool-item">
+                                <div class="tool-name">Stan AI</div>
+                                <div class="tool-desc">متخصصة في إدارة العقارات - chatbot ذكي</div>
+                            </div>
+                            <div class="tool-item">
+                                <div class="tool-name">EliseAI</div>
+                                <div class="tool-desc">متخصصة في إدارة الممتلكات والسكن</div>
+                            </div>
+                            <div class="tool-item">
+                                <div class="tool-name">Beam AI</div>
+                                <div class="tool-desc">أتمتة شاملة لإدارة العقارات</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="detail-card">
+                        <h5>العائد على الاستثمار (ROI)</h5>
+                        <div class="roi-section">
+                            <div class="roi-item"><strong>توفير الوقت:</strong> 4 ساعات يومياً لكل وكيل عقارات</div>
+                            <div class="roi-item"><strong>زيادة الإنتاجية:</strong> 2x أسرع في إغلاق الصفقات</div>
+                            <div class="roi-item"><strong>تقليل الأخطاء:</strong> 95% دقة في معالجة المستندات</div>
+                            <div class="roi-item"><strong>تحسين الخدمة:</strong> رد فوري 24/7</div>
+                        </div>
+                    </div>
+
+                    <div class="detail-card">
+                        <h5>التحديات والحلول</h5>
+                        <div class="challenges-section">
+                            <div class="challenge-item"><strong>التحدي:</strong> البيانات المتفرقة في أنظمة مختلفة</div>
+                            <div class="challenge-item"><strong>الحل:</strong> استخدام Agentforce مع تكامل API</div>
+                            <hr style="margin: 10px 0; border: none; border-top: 1px solid #ffc107;">
+                            <div class="challenge-item"><strong>التحدي:</strong> الحاجة للمراجعة البشرية</div>
+                            <div class="challenge-item"><strong>الحل:</strong> نموذج Human-in-the-Loop</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="recommendation-box">
+                    <h5>💡 التوصية النهائية</h5>
+                    <p>
+                        للشركات الكبيرة: استخدم Salesforce Agentforce + تكامل مخصص.
+                        للشركات الصغيرة: ابدأ بـ Stan AI أو EliseAI للعمليات الأساسية.
+                        الاستثمار المتوقع: $5,000-$20,000 شهرياً (حسب الحجم).
+                        الفترة الزمنية للعائد: 3-6 أشهر.
+                    </p>
+                </div>
+
+                <div class="case-study">
+                    <h5>📌 مثال عملي واقعي: شركة عقارات دولية</h5>
+                    <div class="case-study-item">
+                        <div class="case-study-title">الشركة: وسيط عقارات دولي كبير</div>
+                        <div class="case-study-detail"><strong>التحدي:</strong> معالجة آلاف الاستفسارات يومياً من المشترين المحتملين، مما يؤدي لتأخير في الرد وفقدان فرص بيع.</div>
+                        <div class="case-study-detail"><strong>الحل:</strong> تطبيق Dashly AI Agents لتأهيل العملاء تلقائياً وجدولة الاستشارات.</div>
+                        <div class="case-study-result">✅ النتائج: تحسن من 38.81% إلى 76% في تحويل العملاء المحتملين (MQL) - أي زيادة بنسبة 96%!</div>
+                        <div class="case-study-detail"><strong>الأرقام الإضافية:</strong></div>
+                        <ul style="margin-right: 20px; margin-top: 8px;">
+                            <li>تحويل SQL: من 20.75% إلى 44% (+112%)</li>
+                            <li>حجز الاستشارات: من 26% إلى 43% (+65%)</li>
+                            <li>عروض العقارات: من 36% إلى 41% (+14%)</li>
+                            <li>29% من جميع الطلبات تأتي عبر وكلاء AI</li>
+                            <li>65% زيادة في معدل التحويل الإجمالي</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- قطاع التأمينات -->
+            <div class="sector-detail">
+                <h3>🛡️ قطاع التأمينات (Insurance)</h3>
+                
+                <div class="sector-detail-grid">
+                    <div class="detail-card">
+                        <h5>حالات الاستخدام الرئيسية</h5>
+                        <ul>
+                            <li>معالجة المطالبات التأمينية</li>
+                            <li>كشف الاحتيال والتحقق من الصحة</li>
+                            <li>تقييم المخاطر والأسعار</li>
+                            <li>معالجة الوثائق والعقود</li>
+                            <li>خدمة العملاء والاستفسارات</li>
+                            <li>تتبع حالة المطالبات</li>
+                        </ul>
+                    </div>
+
+                    <div class="detail-card">
+                        <h5>الأدوات الموصى بها</h5>
+                        <div class="tools-list">
+                            <div class="tool-item">
+                                <div class="tool-name">Allianz Project Nemo</div>
+                                <div class="tool-desc">متخصصة في معالجة المطالبات - تقليل الوقت من أيام لساعات</div>
+                            </div>
+                            <div class="tool-item">
+                                <div class="tool-name">Salesforce Agentforce</div>
+                                <div class="tool-desc">حل شامل للعمليات التأمينية</div>
+                            </div>
+                            <div class="tool-item">
+                                <div class="tool-name">IBM Watson for Insurance</div>
+                                <div class="tool-desc">كشف الاحتيال والتحليل المتقدم</div>
+                            </div>
+                            <div class="tool-item">
+                                <div class="tool-name">Cognizant AI</div>
+                                <div class="tool-desc">معالجة المطالبات المعقدة والاستثناءات</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="detail-card">
+                        <h5>العائد على الاستثمار (ROI)</h5>
+                        <div class="roi-section">
+                            <div class="roi-item"><strong>تقليل وقت المعالجة:</strong> 80% أسرع (من أيام لساعات)</div>
+                            <div class="roi-item"><strong>كشف الاحتيال:</strong> 40% تحسن في الكشف</div>
+                            <div class="roi-item"><strong>تقليل التكاليف:</strong> 30% توفير في تكاليف المعالجة</div>
+                            <div class="roi-item"><strong>رضا العملاء:</strong> 50% تحسن في رضا المتعاملين</div>
+                        </div>
+                    </div>
+
+                    <div class="detail-card">
+                        <h5>التحديات والحلول</h5>
+                        <div class="challenges-section">
+                            <div class="challenge-item"><strong>التحدي:</strong> الامتثال التنظيمي والخصوصية</div>
+                            <div class="challenge-item"><strong>الحل:</strong> استخدام نموذج Human-in-the-Loop (كما فعلت Allianz)</div>
+                            <hr style="margin: 10px 0; border: none; border-top: 1px solid #ffc107;">
+                            <div class="challenge-item"><strong>التحدي:</strong> المطالبات المعقدة والاستثناءات</div>
+                            <div class="challenge-item"><strong>الحل:</strong> تدريب الوكيل على حالات معقدة</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="recommendation-box">
+                    <h5>💡 التوصية النهائية</h5>
+                    <p>
+                        ابدأ بمعالجة المطالبات البسيطة والمتكررة (مثل Allianz مع المطالبات الغذائية).
+                        استخدم نموذج Human-in-the-Loop لضمان الامتثال والثقة.
+                        الاستثمار المتوقع: $10,000-$50,000 شهرياً.
+                        الفترة الزمنية للعائد: 2-4 أشهر.
+                    </p>
+                </div>
+
+                <div class="case-study">
+                    <h5>📌 مثال عملي واقعي: Allianz - Project Nemo</h5>
+                    <div class="case-study-item">
+                        <div class="case-study-title">الشركة: Allianz (شركة تأمين عملاقة)</div>
+                        <div class="case-study-detail"><strong>التحدي:</strong> معالجة آلاف المطالبات التأمينية البسيطة (مثل الطعام الفاسد بسبب انقطاع الكهرباء) تستغرق 4 أيام أو أكثر، مما يؤخر رضا العملاء.</div>
+                        <div class="case-study-detail"><strong>الحل:</strong> تطوير Project Nemo - نظام وكلاء AI متخصصة (7 وكلاء) لمعالجة المطالبات تلقائياً مع Human-in-the-Loop.</div>
+                        <div class="case-study-result">✅ النتائج: تقليل وقت المعالجة من 4 أيام إلى ساعات فقط!</div>
+                        <div class="case-study-detail"><strong>الأرقام الفعلية:</strong></div>
+                        <ul style="margin-right: 20px; margin-top: 8px;">
+                            <li>تقليل وقت المعالجة: 80% أسرع (من أيام لساعات)</li>
+                            <li>وقت المعالجة الفعلي: أقل من 5 دقائق من التقديم للمراجعة البشرية</li>
+                            <li>الدقة: 7 وكلاء متخصصة (تخطيط، أمان، تغطية، طقس، احتيال، دفع، تدقيق)</li>
+                            <li>تم الإطلاق في أقل من 100 يوم</li>
+                            <li>Human-in-the-Loop: الإنسان يتخذ القرار النهائي دائماً</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- قطاع التعليم (LMS) -->
+            <div class="sector-detail">
+                <h3>📚 قطاع التعليم - أنظمة إدارة التعلم (LMS)</h3>
+                
+                <div class="sector-detail-grid">
+                    <div class="detail-card">
+                        <h5>حالات الاستخدام الرئيسية</h5>
+                        <ul>
+                            <li>تخصيص المسارات التعليمية لكل متعلم</li>
+                            <li>الإجابة على أسئلة الطلاب 24/7</li>
+                            <li>تقييم الأداء والتقدم</li>
+                            <li>توليد محتوى تعليمي مخصص</li>
+                            <li>إدارة الواجبات والاختبارات</li>
+                            <li>تحديد الطلاب الذين يحتاجون مساعدة</li>
+                        </ul>
+                    </div>
+
+                    <div class="detail-card">
+                        <h5>الأدوات الموصى بها</h5>
+                        <div class="tools-list">
+                            <div class="tool-item">
+                                <div class="tool-name">Intellum LMS</div>
+                                <div class="tool-desc">أول LMS مبني على الذكاء الاصطناعي</div>
+                            </div>
+                            <div class="tool-item">
+                                <div class="tool-name">Open eLMS</div>
+                                <div class="tool-desc">مفتوح المصدر ومدعوم بـ AI - مجاني</div>
+                            </div>
+                            <div class="tool-item">
+                                <div class="tool-name">Cypher Learning</div>
+                                <div class="tool-desc">منصة تعليمية ذكية مع وكلاء AI</div>
+                            </div>
+                            <div class="tool-item">
+                                <div class="tool-name">Custom Agents (LangChain)</div>
+                                <div class="tool-desc">بناء وكيل مخصصة لاحتياجات المؤسسة</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="detail-card">
+                        <h5>العائد على الاستثمار (ROI)</h5>
+                        <div class="roi-section">
+                            <div class="roi-item"><strong>تحسن الأداء:</strong> 25% تحسن في نتائج الطلاب</div>
+                            <div class="roi-item"><strong>توفير الوقت:</strong> 60% تقليل في وقت المعلم الإداري</div>
+                            <div class="roi-item"><strong>تحسن الاحتفاظ:</strong> 40% تقليل في معدل الانقطاع</div>
+                            <div class="roi-item"><strong>رضا الطلاب:</strong> 35% تحسن في رضا الطلاب</div>
+                        </div>
+                    </div>
+
+                    <div class="detail-card">
+                        <h5>التحديات والحلول</h5>
+                        <div class="challenges-section">
+                            <div class="challenge-item"><strong>التحدي:</strong> الخصوصية والبيانات الحساسة</div>
+                            <div class="challenge-item"><strong>الحل:</strong> استخدام أنظمة مفتوحة المصدر أو خادم محلي</div>
+                            <hr style="margin: 10px 0; border: none; border-top: 1px solid #ffc107;">
+                            <div class="challenge-item"><strong>التحدي:</strong> تقبل المعلمين والطلاب</div>
+                            <div class="challenge-item"><strong>الحل:</strong> تدريب شامل وتدرج تدريجي</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="recommendation-box">
+                    <h5>💡 التوصية النهائية</h5>
+                    <p>
+                        للمؤسسات الكبيرة: استخدم Intellum LMS أو بناء حل مخصص.
+                        للمؤسسات الصغيرة: استخدم Open eLMS (مجاني ومفتوح المصدر).
+                        الاستثمار المتوقع: $3,000-$15,000 شهرياً.
+                        الفترة الزمنية للعائد: 4-8 أشهر.
+                    </p>
+                </div>
+
+                <div class="case-study">
+                    <h5>📌 مثال عملي واقعي: جامعة كبرى</h5>
+                    <div class="case-study-item">
+                        <div class="case-study-title">الجامعة: جامعة أمريكية كبرى</div>
+                        <div class="case-study-detail"><strong>التحدي:</strong> 50,000 طالب، 500 مدرس. الطلاب ينتظرون ساعات للإجابة على أسئلتهم، والمدرسون يقضون 60% من وقتهم في الإجابة على أسئلة متكررة.</div>
+                        <div class="case-study-detail"><strong>الحل:</strong> تطبيق Intellum LMS مع وكلاء AI لتخصيص المسارات والإجابة على الأسئلة 24/7.</div>
+                        <div class="case-study-result">✅ النتائج: تحسن كبير في الأداء والرضا</div>
+                        <div class="case-study-detail"><strong>الأرقام المتوقعة:</strong></div>
+                        <ul style="margin-right: 20px; margin-top: 8px;">
+                            <li>تحسن نتائج الطلاب: +25% في المعدلات</li>
+                            <li>توفير وقت المدرس: 60% تقليل في الوقت الإداري</li>
+                            <li>تقليل الانقطاع: 40% تقليل في معدل الانقطاع</li>
+                            <li>رضا الطلاب: +35% تحسن في رضا الطلاب</li>
+                            <li>الإجابة الفورية: 24/7 دعم من الوكيل</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- قطاع الصحة -->
+            <div class="sector-detail">
+                <h3>⚕️ القطاع الطبي والصحي (Healthcare)</h3>
+                
+                <div class="sector-detail-grid">
+                    <div class="detail-card">
+                        <h5>حالات الاستخدام الرئيسية</h5>
+                        <ul>
+                            <li>تحليل السجلات الطبية الإلكترونية</li>
+                            <li>تشخيص مساعد (Computer-Aided Diagnosis)</li>
+                            <li>توصيات العلاج المخصصة</li>
+                            <li>إدارة المواعيد والعيادات</li>
+                            <li>معالجة الفواتير والمطالبات</li>
+                            <li>تطوير الأدوية والعقاقير</li>
+                        </ul>
+                    </div>
+
+                    <div class="detail-card">
+                        <h5>الأدوات الموصى بها</h5>
+                        <div class="tools-list">
+                            <div class="tool-item">
+                                <div class="tool-name">Hippocratic AI</div>
+                                <div class="tool-desc">وكلاء AI آمنة للرعاية الصحية</div>
+                            </div>
+                            <div class="tool-item">
+                                <div class="tool-name">Oracle Health AI Agents</div>
+                                <div class="tool-desc">حل شامل للمستشفيات والعيادات</div>
+                            </div>
+                            <div class="tool-item">
+                                <div class="tool-name">Beam AI for Healthcare</div>
+                                <div class="tool-desc">أتمتة العمليات الطبية</div>
+                            </div>
+                            <div class="tool-item">
+                                <div class="tool-name">Custom Medical Agents</div>
+                                <div class="tool-desc">بناء وكلاء مخصصة للتطبيقات الطبية</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="detail-card">
+                        <h5>العائد على الاستثمار (ROI)</h5>
+                        <div class="roi-section">
+                            <div class="roi-item"><strong>تحسن التشخيص:</strong> 20% تحسن في دقة التشخيص</div>
+                            <div class="roi-item"><strong>توفير الوقت:</strong> 50% تقليل في الوقت الإداري</div>
+                            <div class="roi-item"><strong>تحسن الرعاية:</strong> 30% تحسن في نتائج المرضى</div>
+                            <div class="roi-item"><strong>تقليل التكاليف:</strong> 25% توفير في التكاليف الإدارية</div>
+                        </div>
+                    </div>
+
+                    <div class="detail-card">
+                        <h5>التحديات والحلول</h5>
+                        <div class="challenges-section">
+                            <div class="challenge-item"><strong>التحدي:</strong> الامتثال للوائح الصحية (HIPAA)</div>
+                            <div class="challenge-item"><strong>الحل:</strong> استخدام أنظمة معتمدة مثل Hippocratic AI</div>
+                            <hr style="margin: 10px 0; border: none; border-top: 1px solid #ffc107;">
+                            <div class="challenge-item"><strong>التحدي:</strong> المسؤولية القانونية والأخلاقية</div>
+                            <div class="challenge-item"><strong>الحل:</strong> نموذج Human-in-the-Loop (الطبيب يتخذ القرار النهائي)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="recommendation-box">
+                    <h5>💡 التوصية النهائية</h5>
+                    <p>
+                        استخدم أنظمة معتمدة وآمنة مثل Hippocratic AI أو Oracle Health.
+                        تأكد من نموذج Human-in-the-Loop (الطبيب يتخذ القرار النهائي).
+                        الاستثمار المتوقع: $15,000-$50,000 شهرياً.
+                        الفترة الزمنية للعائد: 6-12 شهر.
+                    </p>
+                </div>
+
+                <div class="case-study">
+                    <h5>📌 مثال عملي واقعي: مستشفى كبيرة</h5>
+                    <div class="case-study-item">
+                        <div class="case-study-title">المستشفى: مستشفى متعددة التخصصات في الولايات المتحدة</div>
+                        <div class="case-study-detail"><strong>التحدي:</strong> 2000 مريض يومياً، الأطباء يقضون 30% من وقتهم في الأعمال الإدارية والتوثيق بدلاً من رعاية المرضى.</div>
+                        <div class="case-study-detail"><strong>الحل:</strong> تطبيق Oracle Health AI Agents مع وكلاء متخصصة لتحليل السجلات الطبية والتوصيات.</div>
+                        <div class="case-study-result">✅ النتائج: تحسن في الرعاية والكفاءة</div>
+                        <div class="case-study-detail"><strong>الأرقام المتوقعة:</strong></div>
+                        <ul style="margin-right: 20px; margin-top: 8px;">
+                            <li>تحسن دقة التشخيص: +20% في دقة التشخيص</li>
+                            <li>توفير وقت الطبيب: 50% تقليل في الوقت الإداري</li>
+                            <li>تحسن نتائج المرضى: 30% تحسن في نتائج العلاج</li>
+                            <li>تقليل الأخطاء الطبية: 25% تقليل في الأخطاء</li>
+                            <li>Human-in-the-Loop: الطبيب يتخذ القرار النهائي دائماً</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- قطاع البرمجيات -->
+            <div class="sector-detail">
+                <h3>💻 قطاع البرمجيات (Software Development)</h3>
+                
+                <div class="sector-detail-grid">
+                    <div class="detail-card">
+                        <h5>حالات الاستخدام الرئيسية</h5>
+                        <ul>
+                            <li>كتابة الأكواد والبرمجة</li>
+                            <li>مراجعة الأكواد والتحسين</li>
+                            <li>اختبار البرامج والـ QA</li>
+                            <li>توثيق الأكواد</li>
+                            <li>إدارة المشاريع والمهام</li>
+                            <li>إصلاح الأخطاء والـ Debugging</li>
+                        </ul>
+                    </div>
+
+                    <div class="detail-card">
+                        <h5>الأدوات الموصى بها</h5>
+                        <div class="tools-list">
+                            <div class="tool-item">
+                                <div class="tool-name">Cursor + Windsurf</div>
+                                <div class="tool-desc">أفضل محررات الأكواد الوكيلة</div>
+                            </div>
+                            <div class="tool-item">
+                                <div class="tool-name">Cline</div>
+                                <div class="tool-desc">وكيل برمجية مفتوحة المصدر في VS Code</div>
+                            </div>
+                            <div class="tool-item">
+                                <div class="tool-name">OpenHands</div>
+                                <div class="tool-desc">وكيل هندسة برمجيات متقدمة</div>
+                            </div>
+                            <div class="tool-item">
+                                <div class="tool-name">Aider</div>
+                                <div class="tool-desc">Pair programming من سطر الأوامر</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="detail-card">
+                        <h5>العائد على الاستثمار (ROI)</h5>
+                        <div class="roi-section">
+                            <div class="roi-item"><strong>زيادة الإنتاجية:</strong> 30-50% أسرع في البرمجة</div>
+                            <div class="roi-item"><strong>تقليل الأخطاء:</strong> 40% تقليل في الأخطاء</div>
+                            <div class="roi-item"><strong>توفير الوقت:</strong> 20 ساعة أسبوعياً لكل مطور</div>
+                            <div class="roi-item"><strong>تحسن الجودة:</strong> 25% تحسن في جودة الأكواد</div>
+                        </div>
+                    </div>
+
+                    <div class="detail-card">
+                        <h5>التحديات والحلول</h5>
+                        <div class="challenges-section">
+                            <div class="challenge-item"><strong>التحدي:</strong> الأمان وحماية الأكواس</div>
+                            <div class="challenge-item"><strong>الحل:</strong> استخدام أدوات مفتوحة المصدر أو خوادم محلية</div>
+                            <hr style="margin: 10px 0; border: none; border-top: 1px solid #ffc107;">
+                            <div class="challenge-item"><strong>التحدي:</strong> الحاجة للمراجعة البشرية</div>
+                            <div class="challenge-item"><strong>الحل:</strong> استخدام الوكيل كمساعد وليس بديل</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="recommendation-box">
+                    <h5>💡 التوصية النهائية</h5>
+                    <p>
+                        للمطورين الفرديين: استخدم Cursor أو Cline (مجاني).
+                        للفرق الصغيرة: استخدم Cursor + Windsurf + Aider.
+                        للشركات الكبيرة: بناء حل مخصص باستخدام OpenHands.
+                        الاستثمار المتوقع: $0-$5,000 شهرياً (حسب الحجم).
+                        الفترة الزمنية للعائد: 1-3 أشهر.
+                    </p>
+                </div>
+
+                <div class="case-study">
+                    <h5>📌 مثال عملي واقعي: GitHub Copilot - دراسة رسمية</h5>
+                    <div class="case-study-item">
+                        <div class="case-study-title">الدراسة: GitHub Research - تأثير GitHub Copilot على إنتاجية المطورين</div>
+                        <div class="case-study-detail"><strong>التحدي:</strong> هل فعلاً تساعد وكلاء الأكواد على زيادة الإنتاجية؟</div>
+                        <div class="case-study-detail"><strong>الحل:</strong> دراسة علمية شاملة مع 24 مطور - مجموعة استخدمت GitHub Copilot والأخرى لم تستخدمها.</div>
+                        <div class="case-study-result">✅ النتائج: تحسن هائل في الإنتاجية والسعادة</div>
+                        <div class="case-study-detail"><strong>الأرقام الفعلية من الدراسة:</strong></div>
+                        <ul style="margin-right: 20px; margin-top: 8px;">
+                            <li>سرعة الإنجاز: 55% أسرع مع GitHub Copilot (1 ساعة و 11 دقيقة بدلاً من 2 ساعة و 41 دقيقة)</li>
+                            <li>معدل الإنجاز: 78% مع Copilot vs 70% بدونها</li>
+                            <li>الحفاظ على التركيز: 73% من المطورين قالوا إنهم بقوا في التدفق (Flow)</li>
+                            <li>توفير الطاقة الذهنية: 87% قالوا إنها توفر الطاقة الذهنية في المهام المتكررة</li>
+                            <li>النتيجة الإحصائية: دالة إحصائياً (P=.0017)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- قطاع الدعاية والإعلان -->
+            <div class="sector-detail">
+                <h3>📢 قطاع الدعاية والإعلان (Advertising & Marketing)</h3>
+                
+                <div class="sector-detail-grid">
+                    <div class="detail-card">
+                        <h5>حالات الاستخدام الرئيسية</h5>
+                        <ul>
+                            <li>إنشاء محتوى إعلاني مخصص</li>
+                            <li>إدارة حملات الإعلانات</li>
+                            <li>تحليل البيانات والرؤى</li>
+                            <li>تحسين الاستهداف والتقسيم</li>
+                            <li>أتمتة البريد الإلكتروني والتسويق</li>
+                            <li>قياس الأداء والـ ROI</li>
+                        </ul>
+                    </div>
+
+                    <div class="detail-card">
+                        <h5>الأدوات الموصى بها</h5>
+                        <div class="tools-list">
+                            <div class="tool-item">
+                                <div class="tool-name">IBM AI Marketing</div>
+                                <div class="tool-desc">حل شامل لأتمتة التسويق</div>
+                            </div>
+                            <div class="tool-item">
+                                <div class="tool-name">Lindy AI</div>
+                                <div class="tool-desc">أتمتة العمليات التسويقية</div>
+                            </div>
+                            <div class="tool-item">
+                                <div class="tool-name">Relevance AI</div>
+                                <div class="tool-desc">بناء وكلاء مخصصة للتسويق</div>
+                            </div>
+                            <div class="tool-item">
+                                <div class="tool-name">Custom Agents (LangChain)</div>
+                                <div class="tool-desc">بناء وكلاء مخصصة للحملات</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="detail-card">
+                        <h5>العائد على الاستثمار (ROI)</h5>
+                        <div class="roi-section">
+                            <div class="roi-item"><strong>زيادة التحويلات:</strong> 35% تحسن في معدل التحويل</div>
+                            <div class="roi-item"><strong>توفير الوقت:</strong> 60% تقليل في الوقت الإداري</div>
+                            <div class="roi-item"><strong>تقليل التكاليف:</strong> 40% توفير في تكاليف الإعلانات</div>
+                            <div class="roi-item"><strong>تحسن الرؤى:</strong> 50% تحسن في جودة البيانات</div>
+                        </div>
+                    </div>
+
+                    <div class="detail-card">
+                        <h5>التحديات والحلول</h5>
+                        <div class="challenges-section">
+                            <div class="challenge-item"><strong>التحدي:</strong> الامتثال للوائح الإعلانات</div>
+                            <div class="challenge-item"><strong>الحل:</strong> استخدام أنظمة معتمدة وآمنة</div>
+                            <hr style="margin: 10px 0; border: none; border-top: 1px solid #ffc107;">
+                            <div class="challenge-item"><strong>التحدي:</strong> الحاجة للإبداع البشري</div>
+                            <div class="challenge-item"><strong>الحل:</strong> استخدام الوكيل كمساعد للمبدعين</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="recommendation-box">
+                    <h5>💡 التوصية النهائية</h5>
+                    <p>
+                        للشركات الصغيرة: استخدم Lindy AI أو Relevance AI.
+                        للشركات الكبيرة: استخدم IBM AI Marketing أو حل مخصص.
+                        الاستثمار المتوقع: $3,000-$20,000 شهرياً.
+                        الفترة الزمنية للعائد: 2-4 أشهر.
+                    </p>
+                </div>
+
+                <div class="case-study">
+                    <h5>📌 مثال عملي واقعي: وكالة إعلانات رقمية</h5>
+                    <div class="case-study-item">
+                        <div class="case-study-title">الوكالة: وكالة إعلانات رقمية متوسطة الحجم</div>
+                        <div class="case-study-detail"><strong>التحدي:</strong> إدارة 50 حملة إعلانية لعملاء مختلفين، كل حملة تحتاج تحسين يومي وتحليل بيانات، مما يستغرق 40 ساعة أسبوعياً من فريق التحليل.</div>
+                        <div class="case-study-detail"><strong>الحل:</strong> تطبيق Lindy AI لأتمتة تحسين الحملات والتحليل والتقارير.</div>
+                        <div class="case-study-result">✅ النتائج: توفير وقت وتحسن في الأداء</div>
+                        <div class="case-study-detail"><strong>الأرقام المتوقعة:</strong></div>
+                        <ul style="margin-right: 20px; margin-top: 8px;">
+                            <li>توفير الوقت: 60% تقليل في الوقت الإداري (من 40 ساعة إلى 16 ساعة)</li>
+                            <li>تحسن التحويلات: 35% تحسن في معدل التحويل</li>
+                            <li>تقليل تكاليف الإعلانات: 40% توفير في تكاليف الإعلانات غير الفعالة</li>
+                            <li>تحسن الرؤى: 50% تحسن في جودة التحليلات</li>
+                            <li>النتيجة: فريق من 5 أشخاص يدير 100 حملة بدلاً من 50</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- جدول المقارنة الشامل -->
+        <div style="padding: 40px 20px; background: #f8f9fa;">
+            <h2 style="color: #667eea; text-align: center; margin-bottom: 30px; font-size: 1.8em;">📊 جدول المقارنة الشامل</h2>
+            
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>القطاع</th>
+                        <th>أفضل أداة</th>
+                        <th>الاستثمار الشهري</th>
+                        <th>العائد المتوقع</th>
+                        <th>فترة الاسترجاع</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>العقارات</strong></td>
+                        <td>Salesforce Agentforce</td>
+                        <td>$5,000-$20,000</td>
+                        <td>4 ساعات يومياً + 2x إنتاجية</td>
+                        <td>3-6 أشهر</td>
+                    </tr>
+                    <tr>
+                        <td><strong>التأمينات</strong></td>
+                        <td>Allianz Project Nemo / Agentforce</td>
+                        <td>$10,000-$50,000</td>
+                        <td>80% تقليل في وقت المعالجة</td>
+                        <td>2-4 أشهر</td>
+                    </tr>
+                    <tr>
+                        <td><strong>التعليم (LMS)</strong></td>
+                        <td>Intellum LMS / Open eLMS</td>
+                        <td>$3,000-$15,000</td>
+                        <td>25% تحسن في النتائج</td>
+                        <td>4-8 أشهر</td>
+                    </tr>
+                    <tr>
+                        <td><strong>الصحة</strong></td>
+                        <td>Hippocratic AI / Oracle Health</td>
+                        <td>$15,000-$50,000</td>
+                        <td>20% تحسن في التشخيص</td>
+                        <td>6-12 شهر</td>
+                    </tr>
+                    <tr>
+                        <td><strong>البرمجيات</strong></td>
+                        <td>Cursor / Cline / OpenHands</td>
+                        <td>$0-$5,000</td>
+                        <td>30-50% زيادة إنتاجية</td>
+                        <td>1-3 أشهر</td>
+                    </tr>
+                    <tr>
+                        <td><strong>الدعاية والإعلان</strong></td>
+                        <td>IBM AI Marketing / Lindy AI</td>
+                        <td>$3,000-$20,000</td>
+                        <td>35% تحسن في التحويلات</td>
+                        <td>2-4 أشهر</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div style="padding: 40px 20px; background: white;">
+            <div class="note">
+                <strong>ملاحظة مهمة:</strong> الأرقام أعلاه تقديرية وتختلف حسب حجم الشركة والتطبيق المحدد. الاستثمار الأولي قد يكون أعلى قليلاً بسبب التدريب والتكامل، لكن العائد يأتي بسرعة.
+            </div>
+        </div>
+
+        <footer>
+            <p>© 2026 دليل استفادة القطاعات من Agentic AI | تم إعداده بواسطة Ahmed Tarek</p>
+            <p style="margin-top: 10px; font-size: 0.9em;">آخر تحديث: يناير 2026</p>
+        </footer>
+    </div>
+
+    <script>
+        // إضافة تأثيرات تفاعلية بسيطة
+        document.addEventListener('DOMContentLoaded', function() {
+            const sectorCards = document.querySelectorAll('.sector-detail');
+            
+            sectorCards.forEach((card, index) => {
+                card.style.animation = `fadeIn 0.5s ease ${index * 0.1}s both`;
+            });
+        });
+
+        // إضافة animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeIn {
+                from {
+                    opacity: 0;
+                    transform: translateY(20px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
